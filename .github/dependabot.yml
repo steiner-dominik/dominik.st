@@ -1,13 +1,21 @@
-# Keeps the GitHub Actions of the contrast check up to date. The site itself
-# is static HTML/CSS/JS without a package manager, so there is nothing else to
-# track. (Dependabot version updates must be enabled once for forks:
+# Dependabot: weekly, minor/patch grouped, majors separate, cooldown so brand-new
+# releases wait a few days. Security updates bypass schedule and cooldown.
+# Patch/minor updates merge automatically once CI is green (PR workflow);
+# majors and language runtime images (python/node/golang) wait for review.
+# The site is static HTML/CSS/JS without a package manager, so only the GitHub
+# Actions are tracked. (Dependabot version updates must be enabled once for forks:
 # Settings → Code security → Dependabot version updates.)
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 5
     groups:
       github-actions:
         patterns: ["*"]
+    commit-message:
+      prefix: ci
