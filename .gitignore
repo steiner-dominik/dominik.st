@@ -1,3 +1,10 @@
 .DS_Store
 .idea
 .devcontainer
+
+.venv/
+.env
+.env.*
+!.env.example
+secrets/
+.claude/
