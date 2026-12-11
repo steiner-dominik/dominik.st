@@ -5,6 +5,10 @@ on:
       - 'css/brands.css'
   workflow_dispatch:  # Manual trigger for testing
 
+# Reads the PR diff only.
+permissions:
+  contents: read
+
 jobs:
   contrast-check:
     runs-on: ubuntu-latest
