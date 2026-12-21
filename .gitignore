@@ -8,3 +8,5 @@
 !.env.example
 secrets/
 .claude/
+.wrangler/
+node_modules/
